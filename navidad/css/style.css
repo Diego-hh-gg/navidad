@@ -1,0 +1,1446 @@
+
+/* =========================================================
+   01. VARIABLES Y CONFIGURACIÓN GENERAL
+   Colores y valores reutilizables
+========================================================= */
+
+:root {
+    --night: #10233e;
+    --night-light: #193b58;
+
+    --pink: #d99ab7;
+    --pink-light: #f4c7dc;
+
+    --gold: #e8cfa7;
+    --white: #fff8f5;
+
+    --text: #f7eaf1;
+    --text-muted: #d8c5d2;
+
+    --glass: rgba(255, 255, 255, 0.09);
+    --glass-border: rgba(255, 255, 255, 0.2);
+
+    --shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    --radius: 24px;
+}
+
+/* =========================================================
+   02. RESET Y ESTILOS BASE
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    color: var(--white);
+    background: var(--night);
+    overflow-x: hidden;
+}
+
+button {
+    font-family: inherit;
+}
+
+p {
+    line-height: 1.8;
+}
+
+/* =========================================================
+   03. ESTRUCTURA PRINCIPAL
+   Pantallas y contenedores
+========================================================= */
+
+.screen {
+    display: none;
+
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+
+    padding: 45px 20px;
+
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    overflow: hidden;
+
+    /* Cielo y paisaje */
+    background-color: #142c45;
+
+    background-image:
+        url("../assets/paisaje-navideno.png"),
+        radial-gradient(
+            ellipse at 50% 15%,
+            rgba(117, 199, 218, 0.22),
+            transparent 55%
+        ),
+        linear-gradient(
+            180deg,
+            #10233e 0%,
+            #193b58 45%,
+            #426b7c 100%
+        );
+
+    background-position:
+        bottom center,
+        center,
+        center;
+
+    background-size:
+        100% auto,
+        cover,
+        cover;
+
+    background-repeat:
+        no-repeat,
+        no-repeat,
+        no-repeat;
+}
+
+.screen.active {
+    display: flex;
+    animation: screenAppear 0.9s ease;
+}
+
+.welcome-content,
+.section-content {
+    position: relative;
+    z-index: 3;
+
+    width: 100%;
+    max-width: 680px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* =========================================================
+   04. PANELES TRANSLÚCIDOS
+========================================================= */
+
+.welcome-content,
+.quiz-card,
+.quiz-result {
+    background: var(--glass);
+
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius);
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    box-shadow: var(--shadow);
+}
+
+/* Panel de bienvenida */
+
+#welcome .welcome-content {
+    max-width: 620px;
+    padding: 55px 40px;
+
+    border-radius: 32px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.13),
+        rgba(255, 255, 255, 0.04)
+    );
+
+    box-shadow:
+        0 25px 80px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* =========================================================
+   05. ANIMACIONES GENERALES
+========================================================= */
+
+/* Aparición de pantallas */
+
+@keyframes screenAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Movimiento flotante */
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+/* Brillo */
+
+@keyframes glow {
+    from {
+        opacity: 0.65;
+        filter: brightness(0.9);
+    }
+
+    to {
+        opacity: 1;
+        filter: brightness(1.4);
+    }
+}
+
+/* Latido */
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.18);
+    }
+}
+
+/* =========================================================
+   06. TIPOGRAFÍA Y BOTONES
+========================================================= */
+
+/* Títulos principales */
+
+h1 {
+    font-size: clamp(38px, 7vw, 68px);
+    line-height: 1.2;
+    letter-spacing: -1.5px;
+    font-weight: 600;
+}
+
+h1 span,
+h2 {
+    font-family: 'Dancing Script', cursive;
+}
+
+h1 span {
+    display: inline-block;
+    color: var(--pink-light);
+    text-shadow: 0 0 25px #d99ab755;
+}
+
+h2 {
+    color: var(--pink-light);
+    font-size: clamp(36px, 6vw, 50px);
+    margin-bottom: 18px;
+}
+
+h3 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 30px;
+    color: var(--gold);
+}
+
+/* Subtítulos */
+
+.small-title {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+/* Textos */
+
+.section-content > p:not(.small-title) {
+    color: var(--text-muted);
+}
+
+/* Botones */
+
+.main-button {
+    display: inline-block;
+
+    padding: 16px 35px;
+    margin-top: 28px;
+
+    border: 1px solid #ffffff50;
+    border-radius: 50px;
+
+    background: linear-gradient(
+        135deg,
+        #e7aec9,
+        #b66b91
+    );
+
+    color: #301627;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 8px 30px #c77da344,
+        inset 0 1px 2px #ffffff80;
+
+    transition: all 0.35s ease;
+}
+
+.main-button:hover {
+    transform: translateY(-4px) scale(1.04);
+
+    box-shadow:
+        0 12px 35px #e7aec977,
+        0 0 20px #e7aec944;
+}
+
+.main-button:active {
+    transform: scale(0.97);
+}
+
+/* =========================================================
+   07. PANTALLA DE BIENVENIDA
+========================================================= */
+
+.christmas-icon {
+    font-size: 100px;
+    margin-bottom: 25px;
+
+    filter:
+        drop-shadow(0 0 15px #d99ab7)
+        drop-shadow(0 0 30px #e8cfa755);
+
+    animation: float 4s ease-in-out infinite;
+}
+
+#welcome h1 {
+    color: var(--white);
+    text-shadow: 0 5px 25px #0005;
+}
+
+#welcome h1 span {
+    font-size: clamp(48px, 7vw, 76px);
+    margin-top: 10px;
+}
+
+.welcome-text {
+    max-width: 440px;
+    margin: 25px auto;
+
+    color: var(--text);
+    font-size: 14px;
+    line-height: 2;
+}
+
+.glowing-star {
+    color: var(--gold);
+    font-size: 34px;
+    margin: 30px 0;
+
+    text-shadow: 0 0 20px var(--gold);
+    animation: glow 2s infinite alternate;
+}
+
+.bottom-text {
+    color: var(--text-muted);
+    font-size: 12px;
+    margin-top: 30px;
+    letter-spacing: 1px;
+}
+
+/* =========================================================
+   08. PAISAJE Y CIELO INVERNAL
+   Fondo PNG y ambiente de amanecer
+========================================================= */
+
+/*
+   La imagen PNG debe estar en:
+   assets/paisaje-navideno.png
+
+   Solo ocupa la parte inferior.
+   El cielo permanece visible arriba.
+*/
+
+/* Oscurecimiento suave para dar profundidad */
+
+.screen {
+    background-color: #102438;
+
+    background-image:
+        url("../assets/paisaje-navideno.png"),
+        radial-gradient(
+            ellipse at 50% 15%,
+            rgba(75, 125, 155, 0.12),
+            transparent 60%
+        ),
+        linear-gradient(
+            180deg,
+            #091a2d 0%,
+            #102a42 45%,
+            #29465c 100%
+        );
+
+    background-position:
+        bottom center,
+        center,
+        center;
+
+    background-size:
+        100% auto,
+        cover,
+        cover;
+
+    background-repeat:
+        no-repeat,
+        no-repeat,
+        no-repeat;
+}
+
+/* =========================================================
+   09. AURORAS BOREALES
+   Ondas de luz animadas
+========================================================= */
+
+.aurora {
+    position: absolute;
+
+    width: 75%;
+    height: 350px;
+
+    top: -100px;
+
+    border-radius: 50%;
+    filter: blur(65px);
+
+    opacity: 0.25;
+
+    animation:
+        auroraMovement 12s ease-in-out infinite alternate;
+}
+
+.aurora-one {
+    left: -15%;
+    background: #39d6b0;
+}
+
+.aurora-two {
+    right: -15%;
+    top: -80px;
+
+    background: #8b83ed;
+
+    animation-delay: -5s;
+}
+
+.aurora-three {
+    left: 25%;
+    top: -160px;
+
+    background: #65c9d8;
+
+    opacity: 0.15;
+    animation-delay: -8s;
+}
+
+@keyframes auroraMovement {
+    0% {
+        transform: translate(0, 0) rotate(-15deg) scale(1);
+    }
+
+    50% {
+        transform: translate(60px, 50px) rotate(10deg) scale(1.2);
+    }
+
+    100% {
+        transform: translate(-40px, 80px) rotate(-10deg) scale(1.1);
+    }
+}
+
+/* =========================================================
+   10. NIEVE ANIMADA
+   Copos que caen por toda la pantalla
+========================================================= */
+
+#snow-container {
+    position: fixed;
+    inset: 0;
+
+    overflow: hidden;
+    pointer-events: none;
+
+    z-index: 4;
+}
+
+.snowflake {
+    position: absolute;
+    top: -20px;
+
+    color: #fff;
+    opacity: 0.75;
+
+    filter: drop-shadow(0 0 5px #ffffff88);
+
+    animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+/* =========================================================
+   11. CORAZONES FLOTANTES
+========================================================= */
+
+#hearts-container {
+    position: fixed;
+    inset: 0;
+
+    overflow: hidden;
+    pointer-events: none;
+
+    z-index: 6;
+}
+
+.floating-heart {
+    position: absolute;
+    bottom: -30px;
+
+    font-size: 23px;
+
+    animation: floatHeart 4s linear forwards;
+}
+
+@keyframes floatHeart {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+
+/* =========================================================
+   12. PANTALLA DEL REGALO
+========================================================= */
+
+.gift-box {
+    width: 180px;
+    height: 165px;
+    position: relative;
+    margin: 65px auto 30px;
+    cursor: pointer;
+    transition: transform 0.5s ease;
+    filter: drop-shadow(0 15px 25px #0005);
+}
+
+/* Cuerpo de la caja */
+
+.gift-body {
+    position: absolute;
+    width: 150px;
+    height: 110px;
+    bottom: 0;
+    left: 15px;
+
+    background: linear-gradient(
+        135deg,
+        #e8abc6,
+        #a9527e
+    );
+
+    border-radius: 5px 5px 12px 12px;
+    z-index: 1;
+}
+
+/* Cinta dorada del cuerpo */
+
+.gift-body::after {
+    content: "";
+    position: absolute;
+    width: 26px;
+    height: 100%;
+    left: 62px;
+    top: 0;
+    background: var(--gold);
+}
+
+/* Tapa de la caja */
+
+.gift-lid {
+    position: absolute;
+    width: 180px;
+    height: 30px;
+    top: 48px;
+    left: 0;
+
+    background: linear-gradient(
+        135deg,
+        #efbad1,
+        #c76f99
+    );
+
+    border-radius: 7px;
+    z-index: 3;
+
+    transition: transform 0.7s ease;
+}
+
+/* Cinta dorada de la tapa */
+
+.gift-lid::after {
+    content: "";
+    position: absolute;
+    width: 26px;
+    height: 100%;
+    left: 77px;
+    top: 0;
+    background: var(--gold);
+}
+
+/* Lazo */
+
+.gift-bow {
+    position: absolute;
+    top: 5px;
+    left: 63px;
+
+    font-size: 50px;
+    line-height: 1;
+
+    z-index: 4;
+    transition: transform 0.7s ease;
+}
+
+/* Cinta frontal */
+
+.gift-ribbon {
+    position: absolute;
+    width: 26px;
+    height: 110px;
+    bottom: 0;
+    left: 77px;
+
+    background: var(--gold);
+    z-index: 2;
+}
+
+/* Efecto al pasar el cursor */
+
+.gift-box:hover {
+    transform: translateY(-5px);
+}
+
+/* Apertura del regalo */
+
+.gift-box.opened .gift-lid {
+    transform: translateY(-90px) rotate(-20deg);
+}
+
+.gift-box.opened .gift-bow {
+    transform: translateY(-90px) rotate(-20deg);
+}
+
+.gift-box.opened {
+    transform: scale(1.08);
+}
+
+/* Mensaje */
+
+.gift-message {
+    color: var(--text);
+    line-height: 1.8;
+    margin: 20px auto;
+}
+
+
+/* =========================================================
+   13. PANTALLA DEL JUEGO
+========================================================= */
+
+.quiz-card {
+    max-width: 540px;
+    margin: 35px auto 0;
+
+    padding: 30px 25px;
+
+    color: var(--white);
+}
+
+/* Barra de progreso */
+
+.quiz-progress {
+    height: 8px;
+    margin-bottom: 25px;
+
+    background: #ffffff20;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#progressBar {
+    height: 100%;
+    width: 0;
+
+    background: linear-gradient(
+        90deg,
+        #d99ab7,
+        #e8cfa7
+    );
+
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+/* Número de pregunta */
+
+#questionNumber {
+    color: var(--gold);
+    font-size: 12px;
+    margin-bottom: 18px;
+}
+
+/* Pregunta */
+
+.quiz-card h3 {
+    color: var(--pink-light);
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
+
+    margin-bottom: 22px;
+}
+
+/* Respuestas */
+
+.answers {
+    display: grid;
+    gap: 12px;
+}
+
+.answer-btn {
+    width: 100%;
+    padding: 15px;
+
+    color: var(--white);
+    background: #ffffff0d;
+
+    border: 1px solid #ffffff25;
+    border-radius: 14px;
+
+    font-family: inherit;
+    font-size: 13px;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.answer-btn:hover:not(:disabled) {
+    background: #d99ab733;
+    border-color: var(--pink);
+    transform: translateY(-2px);
+}
+
+.answer-btn:disabled {
+    cursor: default;
+    opacity: 0.9;
+}
+
+/* Respuesta correcta */
+
+.answer-btn.correct {
+    background: #39795755;
+    border-color: #75d59c;
+}
+
+/* Respuesta incorrecta */
+
+.answer-btn.wrong {
+    background: #9c3f5555;
+    border-color: #ec8499;
+}
+
+/* Retroalimentación */
+
+.feedback {
+    min-height: 30px;
+    margin-top: 18px;
+
+    font-size: 13px;
+    color: var(--pink-light);
+}
+
+/* =========================================================
+   14. RESULTADOS DEL JUEGO
+========================================================= */
+
+.quiz-result {
+    max-width: 540px;
+    margin: 25px auto 0;
+
+    padding: 35px 25px;
+
+    color: var(--white);
+}
+
+.quiz-result h2 {
+    color: var(--pink-light);
+}
+
+.result-heart {
+    font-size: 65px;
+    margin-bottom: 15px;
+
+    animation: heartbeat 1.3s infinite;
+}
+
+#scoreText {
+    color: var(--gold);
+    margin: 15px 0;
+    font-weight: 600;
+}
+
+.result-message {
+    color: var(--text-muted);
+    line-height: 1.8;
+}
+
+/* =========================================================
+   15. PANTALLA DE LA CARTA
+========================================================= */
+
+/* Sobre */
+
+.envelope {
+    width: 270px;
+    height: 180px;
+
+    position: relative;
+    margin: 65px auto 35px;
+
+    cursor: pointer;
+    perspective: 900px;
+
+    filter: drop-shadow(0 15px 25px #0005);
+}
+
+/* Parte trasera */
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+
+    background: #d99ab7;
+    border-radius: 8px;
+}
+
+/* Papel */
+
+.letter-paper {
+    position: absolute;
+
+    width: 85%;
+    height: 130px;
+
+    left: 7.5%;
+    bottom: 5px;
+
+    padding: 25px 10px;
+
+    background: #fff8f0;
+    color: #70435b;
+
+    border-radius: 5px;
+    z-index: 1;
+
+    font-family: 'Dancing Script', cursive;
+    font-size: 22px;
+
+    transition: 0.8s;
+}
+
+/* Frente del sobre */
+
+.envelope-front {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        135deg,
+        #e6a6c3,
+        #ae6387
+    );
+
+    clip-path: polygon(
+        0 0,
+        50% 60%,
+        100% 0,
+        100% 100%,
+        0 100%
+    );
+
+    z-index: 3;
+}
+
+/* Solapa */
+
+.envelope-flap {
+    position: absolute;
+    inset: 0;
+
+    background: #f0b7ce;
+
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        50% 58%
+    );
+
+    transform-origin: top;
+    transition: 0.8s;
+
+    z-index: 4;
+}
+
+/* Corazón */
+
+.envelope-heart {
+    position: absolute;
+
+    top: 75px;
+    left: 45%;
+
+    color: #fff8f5;
+    font-size: 30px;
+
+    z-index: 5;
+}
+
+/* Apertura */
+
+.envelope.opened .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 0;
+}
+
+.envelope.opened .letter-paper {
+    transform: translateY(-110px);
+}
+
+/* Instrucciones */
+
+#envelopeHint {
+    color: var(--gold);
+    font-size: 13px;
+}
+
+/* =========================================================
+   16. CONTENIDO DE LA CARTA
+========================================================= */
+
+.love-letter {
+    max-width: 570px;
+    margin: 35px auto;
+
+    padding: 35px 30px;
+
+    border-radius: 20px;
+
+    background: #fff9f4;
+    color: #4d3545;
+
+    text-align: left;
+    line-height: 2;
+
+    box-shadow: var(--shadow);
+}
+
+.love-letter h2 {
+    text-align: center;
+    color: #a8587b;
+    margin-bottom: 25px;
+}
+
+.love-letter p {
+    margin: 18px 0;
+    font-size: 14px;
+}
+
+.love-letter h3 {
+    color: #a8587b;
+    text-align: center;
+    margin-top: 25px;
+}
+
+/* Firma */
+
+.signature {
+    text-align: right;
+
+    font-family: 'Dancing Script', cursive;
+    font-size: 25px !important;
+
+    color: #a8587b;
+}
+
+/* =========================================================
+   17. PANTALLA FINAL
+========================================================= */
+
+.final-content {
+    max-width: 620px;
+}
+
+.final-content h1 {
+    color: var(--white);
+    text-shadow: 0 5px 30px #0005;
+}
+
+.final-content h1 span {
+    color: var(--pink-light);
+}
+
+.final-content p:not(.small-title) {
+    max-width: 450px;
+    margin: 25px auto;
+
+    color: var(--text-muted);
+    line-height: 2;
+}
+
+/* Corazón principal */
+
+.big-heart {
+    font-size: 90px;
+    margin: 30px;
+
+    filter: drop-shadow(0 0 25px #df83aa88);
+
+    animation: heartbeat 1.3s infinite;
+}
+
+/* Estrellas finales */
+
+.final-stars {
+    font-size: 40px;
+    margin-bottom: 30px;
+
+    animation: glow 2s infinite alternate;
+}
+
+/* =========================================================
+   18. CHISPAS INTERACTIVAS
+   Brillos al tocar el cielo
+========================================================= */
+
+#sparkles-container {
+    position: fixed;
+    inset: 0;
+
+    overflow: hidden;
+    pointer-events: none;
+
+    z-index: 10;
+}
+
+/* Estrella */
+
+.sparkle {
+    position: fixed;
+
+    color: #fff4c7;
+    font-size: 17px;
+
+    pointer-events: none;
+
+    text-shadow:
+        0 0 5px #ffffff,
+        0 0 12px #a8f3ed,
+        0 0 25px #80cfff;
+
+    animation: sparkleAnimation 1.2s ease-out forwards;
+}
+
+@keyframes sparkleAnimation {
+    0% {
+        opacity: 0;
+        transform: scale(0) rotate(0deg);
+    }
+
+    30% {
+        opacity: 1;
+        transform: scale(1.5) rotate(90deg);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(0.2) rotate(180deg) translateY(-25px);
+    }
+}
+
+/* =========================================================
+   19. DISEÑO RESPONSIVE
+   Adaptación a celulares y tablets
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .screen {
+        padding: 30px 16px;
+
+        background-size:
+            auto 42%,
+            cover,
+            cover;
+
+        background-position:
+            bottom center,
+            center,
+            center;
+    }
+
+    #welcome .welcome-content {
+        padding: 40px 20px;
+        border-radius: 24px;
+    }
+
+    .christmas-icon {
+        font-size: 80px;
+    }
+
+    #welcome h1 {
+        font-size: 40px;
+    }
+
+    #welcome h1 span {
+        font-size: 49px;
+    }
+
+    .welcome-text {
+        font-size: 13px;
+    }
+
+    .quiz-card {
+        padding: 22px 16px;
+    }
+
+    .love-letter {
+        padding: 25px 20px;
+    }
+
+    .envelope {
+        transform: scale(0.9);
+    }
+
+    .main-button {
+        padding: 15px 25px;
+    }
+
+    .big-heart {
+        font-size: 75px;
+    }
+
+    .aurora {
+        width: 110%;
+        height: 250px;
+    }
+}
+
+/* =========================================================
+   20. ACCESIBILIDAD
+   Reducir movimiento si el dispositivo lo solicita
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
+
+/* Regalo secreto */
+
+#secretGift {
+    margin-top: 25px;
+    animation: secretReveal 1s ease;
+}
+
+@keyframes secretReveal {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* =====================================
+   21. LIBRO ROMÁNTICO
+====================================== */
+
+.story-content {
+    width: 100%;
+    max-width: 900px;
+    margin: auto;
+    padding: 35px 20px;
+}
+
+/* PORTADA */
+
+.story-cover {
+    max-width: 600px;
+    margin: 35px auto;
+    padding: 55px 35px;
+    text-align: center;
+    color: #f7eedc;
+    background:
+        linear-gradient(145deg, #142b40, #091a2d);
+    border: 1px solid #c9a45c;
+    outline: 1px solid rgba(201,164,92,.3);
+    outline-offset: 8px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.4);
+    position: relative;
+}
+
+.book-decoration,
+.book-ornament,
+.ending-decoration {
+    color: #d5b46b;
+    font-size: 30px;
+    margin-bottom: 25px;
+}
+
+.story-cover h1,
+.story-ending-content h1 {
+    font-family: "Dancing Script", cursive;
+    font-size: clamp(38px, 7vw, 60px);
+    font-weight: normal;
+    line-height: 1.2;
+    margin: 25px 0;
+}
+
+.story-cover h1 span,
+.story-ending-content h1 span {
+    display: block;
+    color: #e2bd7a;
+}
+
+.story-subtitle {
+    max-width: 430px;
+    margin: 20px auto;
+    line-height: 1.9;
+    color: #e6dfd2;
+    font-size: 14px;
+}
+
+.book-author {
+    font-family: "Dancing Script", cursive;
+    font-size: 23px;
+    color: #e2bd7a;
+    margin: 30px 0;
+}
+
+/* PÁGINAS DEL LIBRO */
+
+.story-book {
+    max-width: 760px;
+    margin: 35px auto;
+    padding: 12px;
+    background: #b38c4d;
+    box-shadow: 0 20px 60px rgba(0,0,0,.45);
+    border-radius: 4px;
+}
+
+.story-page {
+    position: relative;
+    min-height: 540px;
+    padding: 45px 55px 30px;
+    background:
+        linear-gradient(rgba(255,255,255,.25), rgba(255,255,255,.25)),
+        #f7eedc;
+    border: 1px solid #d7bd8b;
+    color: #59402d;
+}
+
+.page-decoration {
+    text-align: center;
+    font-size: 28px;
+    color: #b38c4d;
+    margin-bottom: 18px;
+}
+
+.chapter-number {
+    text-align: center;
+    letter-spacing: 4px;
+    font-size: 11px;
+    color: #a17a3e;
+    font-weight: bold;
+}
+
+.story-page h2 {
+    text-align: center;
+    font-family: "Dancing Script", cursive;
+    font-size: 38px;
+    font-weight: normal;
+    color: #59402d;
+    margin: 15px 0;
+}
+
+.chapter-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    color: #bd9857;
+    margin: 20px 0 30px;
+}
+
+.chapter-divider::before,
+.chapter-divider::after {
+    content: "";
+    width: 75px;
+    height: 1px;
+    background: #c9a45c;
+}
+
+.chapter-text {
+    font-family: "Poppins", sans-serif;
+    font-size: 14px;
+    line-height: 2;
+    text-align: justify;
+    color: #594b3d;
+}
+
+.chapter-text p {
+    margin-bottom: 17px;
+    text-indent: 25px;
+}
+
+/* NAVEGACIÓN DEL LIBRO */
+
+.story-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 35px;
+    padding-top: 20px;
+    border-top: 1px solid #ddcba9;
+}
+
+.book-button {
+    background: transparent;
+    border: 1px solid #b38c4d;
+    color: #78582d;
+    padding: 10px 17px;
+    cursor: pointer;
+    font-family: "Poppins", sans-serif;
+    transition: .3s;
+}
+
+.book-button:hover {
+    background: #b38c4d;
+    color: white;
+}
+
+.page-number {
+    font-size: 11px;
+    color: #9a805b;
+    letter-spacing: 2px;
+}
+
+/* FINAL DEL CUENTO */
+
+#storyEnding {
+    position: relative;
+    min-height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+#storyFireworks {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.story-ending-content {
+    position: relative;
+    z-index: 2;
+    max-width: 650px;
+    padding: 35px 20px;
+    text-align: center;
+    color: #f7eedc;
+}
+
+.story-ending-content p {
+    line-height: 2;
+    font-size: 15px;
+}
+
+.story-ending-content h2 {
+    font-family: "Dancing Script", cursive;
+    font-size: 32px;
+    color: #e2bd7a;
+    margin-top: 35px;
+}
+
+/* ADAPTACIÓN A CELULARES */
+
+@media (max-width: 600px) {
+
+    .story-cover {
+        padding: 40px 22px;
+    }
+
+    .story-page {
+        padding: 35px 22px 25px;
+        min-height: 500px;
+    }
+
+    .story-page h2 {
+        font-size: 32px;
+    }
+
+    .chapter-text {
+        font-size: 13px;
+    }
+
+    .book-button {
+        padding: 9px 10px;
+        font-size: 11px;
+    }
+
+}

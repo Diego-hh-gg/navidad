@@ -1,0 +1,473 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- 01. CONFIGURACIÓN DEL DOCUMENTO -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Una Navidad para Mi Princesa ❤️</title>
+
+    <!-- 02. CONEXIÓN CON CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- 03. FUENTES EXTERNAS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- 04. CONTENEDORES DE ANIMACIONES -->
+    <div id="snow-container"></div>
+    <div id="hearts-container"></div>
+    <!-- 04.1 CONTENEDOR DE CHISPAS -->
+    <div id="sparkles-container"></div>
+
+    <!-- =====================================
+         05. PANTALLA DE BIENVENIDA
+    ====================================== -->
+    <section id="welcome" class="screen active">
+        <!-- Efectos de auroras boreales -->
+<div class="aurora-layer">
+    <div class="aurora aurora-one"></div>
+    <div class="aurora aurora-two"></div>
+    <div class="aurora aurora-three"></div>
+</div>
+
+        <div class="welcome-content">
+
+            <div class="christmas-icon">🎄</div>
+
+            <p class="small-title">
+                Una sorpresa hecha con amor
+            </p>
+
+            <h1>
+                Feliz Navidad,<br>
+                <span>Mi Princesa</span>
+            </h1>
+
+            <p class="welcome-text">
+                Esta Navidad preparé algo especial para ti.
+                Quiero regalarte un pequeño pedacito de mi corazón.
+            </p>
+
+            <div class="glowing-star">✦ ✧ ✦</div>
+
+            <button class="main-button" onclick="startExperience()">
+                Abrir mi regalo ❤️
+            </button>
+
+            <p class="bottom-text">
+                Hecho especialmente para ti ♡
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- =====================================
+         06. PANTALLA DEL REGALO
+    ====================================== -->
+    <section id="gift" class="screen">
+        <!-- Efectos de auroras boreales -->
+<div class="aurora-layer">
+    <div class="aurora aurora-one"></div>
+    <div class="aurora aurora-two"></div>
+    <div class="aurora aurora-three"></div>
+</div>
+
+        <div class="section-content">
+
+            <p class="small-title">Tengo algo para ti...</p>
+
+            <h2>Un pequeño regalo 🎁</h2>
+
+            <p>Pero primero tendrás que abrirlo...</p>
+
+            <div class="gift-box" id="giftBox" onclick="openGift()">
+                <div class="gift-lid"></div>
+                <div class="gift-body"></div>
+                <div class="gift-ribbon"></div>
+                <div class="gift-bow">🎀</div>
+            </div>
+
+            <p id="giftMessage" class="gift-message">
+                Toca la cajita para descubrir tu sorpresa ❤️
+            </p>
+
+            <button id="giftNext" class="main-button hidden"
+                    onclick="showScreen('quiz')">
+                Continuar ♡
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- =====================================
+         07. PANTALLA DEL JUEGO
+    ====================================== -->
+    <section id="quiz" class="screen">
+        <!-- Efectos de auroras boreales -->
+<div class="aurora-layer">
+    <div class="aurora aurora-one"></div>
+    <div class="aurora aurora-two"></div>
+    <div class="aurora aurora-three"></div>
+</div>
+
+        <div class="section-content quiz-content">
+
+            <p class="small-title">Un momento para nosotros</p>
+
+            <h2>¿Cuánto nos conocemos? 💕</h2>
+
+            <p>¡Vamos a descubrirlo jugando!</p>
+
+            <!-- 07.1 TARJETA DEL JUEGO -->
+            <div class="quiz-card">
+
+                <div class="quiz-progress">
+                    <div id="progressBar"></div>
+                </div>
+
+                <p id="questionNumber">
+                    Pregunta 1 de 5
+                </p>
+
+                <h3 id="questionText">Pregunta</h3>
+
+                <div id="answers" class="answers"></div>
+
+                <p id="feedback" class="feedback"></p>
+
+                <button id="nextQuestion" class="main-button hidden"
+                        onclick="advanceQuestion()">
+                    Siguiente pregunta →
+                </button>
+
+            </div>
+
+            <!-- 07.2 RESULTADO DEL JUEGO -->
+            <div id="quizResult" class="quiz-result hidden">
+
+                <div class="result-heart">💗</div>
+
+                <h2>¡Lo hiciste genial!</h2>
+
+                <p id="scoreText"></p>
+
+                <p class="result-message">
+                    Pero no importa cuántas respuestas aciertes,
+                    siempre serás mi persona favorita.
+                </p>
+
+                <button class="main-button"
+                        onclick="showScreen('letter')">
+                    Tengo algo más para ti 💌
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- =====================================
+         08. PANTALLA DE LA CARTA
+    ====================================== -->
+    <section id="letter" class="screen">
+        <!-- Efectos de auroras boreales -->
+<div class="aurora-layer">
+    <div class="aurora aurora-one"></div>
+    <div class="aurora aurora-two"></div>
+    <div class="aurora aurora-three"></div>
+</div>
+
+        <div class="section-content">
+
+            <p class="small-title">Lo más importante...</p>
+
+            <h2>Una carta para ti 💌</h2>
+
+            <p>He guardado unas palabras especialmente para ti.</p>
+
+            <!-- 08.1 SOBRE ANIMADO -->
+            <div class="envelope" id="envelope" onclick="openLetter()">
+
+                <div class="envelope-back"></div>
+
+                <div class="letter-paper">
+                    <span>Para mi princesa ❤️</span>
+                    <p>Con todo mi amor...</p>
+                </div>
+
+                <div class="envelope-front"></div>
+                <div class="envelope-flap"></div>
+                <div class="envelope-heart">♥</div>
+
+            </div>
+
+            <p id="envelopeHint">
+                Toca el sobre para abrir tu carta
+            </p>
+
+            <!-- 08.2 CONTENIDO DE LA CARTA -->
+            <article id="loveLetter" class="love-letter hidden">
+
+                <h2>Mi princesa ❤️</h2>
+
+                <p>
+                    En esta Navidad quiero tomarme un momento para
+                    escribirte algo especial, porque entre tantos
+                    regalos que se pueden recibir, para mí uno de
+                    los más bonitos ha sido tenerte en mi vida.
+                </p>
+
+                <p>
+                    Quizás no siempre encuentre las palabras correctas
+                    para expresarte todo lo que siento, pero quiero
+                    que sepas que eres alguien muy importante para mí.
+                    Me encanta compartir momentos contigo, hacerte
+                    reír y crear recuerdos que significan muchísimo.
+                </p>
+
+                <p>
+                    Esta Navidad no deseo cosas materiales ni regalos
+                    costosos. Lo que realmente deseo es seguir
+                    compartiendo mi tiempo contigo, verte sonreír,
+                    abrazarte fuerte y tener muchísimas Navidades
+                    más a tu lado.
+                </p>
+
+                <p>
+                    Sé que no somos perfectos y que pueden existir
+                    días difíciles, pero quiero que nunca olvides
+                    lo mucho que te quiero.
+                </p>
+
+                <p>
+                    Si pudiera pedir un deseo esta Navidad,
+                    sería que nunca nos falten motivos para
+                    elegirnos y seguir construyendo algo bonito juntos.
+                </p>
+
+                <h3>¡Feliz Navidad, mi princesa! 🎄</h3>
+
+                <p class="signature">
+                    Te amo muchísimo ❤️
+                    <br>
+                    Tu niño que te ama.
+                </p>
+
+            </article>
+
+            <button id="finalButton" class="main-button hidden"
+                    onclick="showFinal()">
+                Una última sorpresa ✨
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- =====================================
+         09. PANTALLA FINAL
+    ====================================== -->
+    <section id="final" class="screen">
+
+    <!-- Efectos de auroras boreales -->
+    <div class="aurora-layer">
+        <div class="aurora aurora-one"></div>
+        <div class="aurora aurora-two"></div>
+        <div class="aurora aurora-three"></div>
+    </div>
+
+    <div class="section-content final-content">
+
+        <div class="final-stars">✨ 💗 ✨</div>
+
+        <!-- Aquí continúa todo tu contenido actual -->
+
+            <h1>
+                Mi mejor regalo<br>
+                <span>eres tú</span>
+            </h1>
+
+            <p>
+                No necesito que la Navidad sea perfecta,
+                solo quiero seguir compartiendo momentos
+                hermosos contigo.
+            </p>
+
+            <div class="big-heart">❤️</div>
+
+            <h2>Te amo, mi princesa.</h2>
+
+            <p class="small-title">
+                Feliz Navidad 2026 🎄
+            </p>
+
+            <!-- Botón de besitos -->
+<button id="kissButton" class="main-button" onclick="sendKisses()">
+    Enviar muchos besitos 😘
+</button>
+
+<!-- Contador de besitos -->
+<p id="kissCounter" class="small-title">
+    Besitos enviados: 0 💋
+</p>
+
+<!-- Regalo secreto -->
+<div id="secretGift" class="hidden">
+
+    <p class="small-title">
+        ¡Has descubierto algo especial! ✨
+    </p>
+
+    <button class="main-button" onclick="openSecretStory()">
+        Abrir mi regalo secreto 🎁
+    </button>
+
+</div>
+
+        </div>
+
+    </section>
+
+<!-- =====================================
+     10. REGALO SECRETO: NUESTRO CUENTO
+====================================== -->
+<section id="story" class="screen">
+
+    <div class="aurora-layer">
+        <div class="aurora aurora-one"></div>
+        <div class="aurora aurora-two"></div>
+        <div class="aurora aurora-three"></div>
+    </div>
+
+    <div class="section-content story-content">
+
+        <!-- PORTADA DEL LIBRO -->
+        <div id="storyCover" class="story-cover">
+
+            <div class="book-decoration">✦ ❧ ✦</div>
+
+            <p class="small-title">UN REGALO ESCRITO DESDE EL CORAZÓN</p>
+
+            <h1>
+                Dos corazones,
+                <span>una misma casualidad</span>
+            </h1>
+
+            <div class="book-ornament">❦</div>
+
+            <p class="story-subtitle">
+                Un cuento sobre dos jóvenes que comenzaron
+                jugando a enamorarse y terminaron descubriendo
+                que no querían dejar de hacerlo.
+            </p>
+
+            <p class="book-author">Una historia para mi princesa</p>
+
+            <button class="main-button" onclick="startSecretStory()">
+                Abrir nuestro cuento ♡
+            </button>
+
+        </div>
+
+
+        <!-- PÁGINAS DE LOS CAPÍTULOS -->
+        <div id="storyChapters" class="hidden">
+
+            <div class="story-book">
+
+                <div class="story-page">
+
+                    <div class="page-decoration">❦</div>
+
+                    <p id="chapterNumber" class="chapter-number">
+                        CAPÍTULO I
+                    </p>
+
+                    <h2 id="chapterTitle"></h2>
+
+                    <div class="chapter-divider">
+                        <span>✦</span>
+                    </div>
+
+                    <div id="chapterText" class="chapter-text"></div>
+
+                    <div class="story-navigation">
+
+                        <button
+                            id="previousChapter"
+                            class="book-button hidden"
+                            onclick="changeChapter(-1)">
+                            ← Anterior
+                        </button>
+
+                        <span id="pageNumber" class="page-number">
+                            01 / 05
+                        </span>
+
+                        <button
+                            id="nextChapter"
+                            class="book-button"
+                            onclick="changeChapter(1)">
+                            Siguiente →
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ESCENA FINAL -->
+        <div id="storyEnding" class="hidden">
+
+            <canvas id="storyFireworks"></canvas>
+
+            <div class="story-ending-content">
+
+                <div class="ending-decoration">✦ ❦ ✦</div>
+
+                <p class="small-title">Y COLORÍN COLORADO...</p>
+
+                <h1>
+                    Dos corazones,
+                    <span>se encontraron en el camino.</span>
+                </h1>
+
+                <p>
+                    Porque aquella noche no estaban comenzando
+                    una historia nueva. Estaban eligiendo continuar
+                    la que nunca habían dejado de escribir.
+                </p>
+
+                <h2>Te amo, mi bebe. ❤️</h2>
+
+                <div class="ending-decoration">❦</div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+    <!-- 10. CONEXIÓN CON JAVASCRIPT -->
+    <script src="js/script.js"></script>
+
+</body>
+</html>
+
